@@ -4,10 +4,11 @@ description: KinesiaMotion release history for iOS.
 next: false
 ---
 
-The current stable release is **0.5.4**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
+The current stable release is **0.12.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks attempts where neither side moved; `.attemptStarted` event. |
 | `0.5.4` | 2026-11-07 | Fix: 3D joints take their side from Vision's names, and with 3D the camera captures at 720p so the person isn't lost. |
 | `0.5.3` | 2026-11-06 | Fix: 3D runs on the un-mirrored image (Vision's 3D model fails on the mirrored front camera) and switches itself off if it keeps failing. |
 | `0.5.2` | 2026-11-06 | Fix: Vision's 3D body pose failed on every camera frame; it now gets BGRA frames. |

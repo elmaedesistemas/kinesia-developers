@@ -4,10 +4,11 @@ description: Histórico de versões do KinesiaMotion para iOS.
 next: false
 ---
 
-A versão estável atual é a **0.5.4**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
+A versão estável atual é a **0.12.0**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca as tentativas em que nenhum lado se moveu; evento `.attemptStarted`. |
 | `0.5.4` | 2026-11-07 | Correção: as articulações 3D pegam o lado do nome do Vision, e com 3D a câmera captura em 720p para não perder a pessoa. |
 | `0.5.3` | 2026-11-06 | Correção: o 3D roda sobre a imagem sem espelho (o modelo 3D do Vision falha com a câmera frontal espelhada) e se desliga sozinho se falhar seguido. |
 | `0.5.2` | 2026-11-06 | Correção: o modelo 3D do Vision falhava em cada quadro da câmera; agora recebe imagens BGRA. |
