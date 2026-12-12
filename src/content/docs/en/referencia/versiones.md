@@ -4,10 +4,11 @@ description: KinesiaMotion release history for iOS.
 next: false
 ---
 
-The current stable release is **0.12.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
+The current stable release is **0.13.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.13.0` | 2026-12-11 | **Side to train in the facial exercises:** `FaceEngine.countedSide` starts, ends and counts each rep by that side's movement, so the healthy side moving alone doesn't count. `nil` = either side (as before). Guided attempts ignore it. |
 | `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks attempts where neither side moved; `.attemptStarted` event. |
 | `0.11.0` | 2026-12-11 | **Fixes from a phone test:** form rules skip frames where the detector isn't sure of their joints (`RepEngine.clearConfidence`); shoulder takes up to 35° of elbow bend; `Rep.viewIssue` rejects reps done facing the wrong way (`RepEngine.viewIssue`, `wrongViewTolerance`); `SetupCheck` judges distance and edges on the measured limb only. |
 | `0.10.0` | 2026-12-09 | **30-second chair stand test (CDC STEADI):** `ChairStandTest` counts full stands in side view (thigh and knee); `ChairStandResult`; `ChairStandNorms` and `ReferenceSex` with CDC cutoffs by age (60–94) and sex. |

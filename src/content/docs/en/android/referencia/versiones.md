@@ -3,10 +3,11 @@ title: Releases
 description: KinesiaMotion for Android release history.
 ---
 
-The current release is **0.12.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
+The current release is **0.13.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.13.0` | 2026-12-11 | **Side to train in the facial exercises:** `FaceEngine.countedSide` starts, ends and counts each rep by that side's movement; `null` = either side (as before). Same as iOS 0.13.0. |
 | `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`, move 4 s, relax 3 s) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks still attempts; `AttemptStarted` event. Same as iOS 0.12.0. |
 | `0.11.0` | 2026-12-11 | **Fixes from a phone test:** form rules skip unsure joints, shoulder takes up to 35° of elbow bend, `Rep.viewIssue` (`TURN_SIDEWAYS`, `FACE_CAMERA`) and `SetupCheck` on the measured limb only. Same as iOS 0.11.0. |
 | `0.10.0` | 2026-12-09 | **30-second chair stand test (CDC STEADI):** `ChairStandTest`, `ChairStandResult`, `ChairStandNorms` and `ReferenceSex`. Same thresholds as iOS 0.10.0. |

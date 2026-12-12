@@ -4,10 +4,11 @@ description: Historial de versiones de KinesiaMotion para iOS.
 next: false
 ---
 
-La versión estable actual es **0.12.0**. Repositorio: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fija una versión exacta en tu `Package.swift` y revisa esta página antes de actualizar.
+La versión estable actual es **0.13.0**. Repositorio: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fija una versión exacta en tu `Package.swift` y revisa esta página antes de actualizar.
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| `0.13.0` | 2026-12-11 | **Lado a ejercitar en los ejercicios faciales:** `FaceEngine.countedSide` cuenta, empieza y termina cada repetición con el movimiento de ese lado, así el lado sano moviéndose solo no cuenta. `nil` = cualquier lado (como antes). Los intentos guiados lo ignoran. |
 | `0.12.0` | 2026-12-11 | **Intentos guiados en la prueba facial:** `FaceEngine.guide` (`FaceGuide`) mide cada intento por tiempo, sin umbrales, y guarda el movimiento de cada lado aunque sea 0 o menos. `FaceRep.isStill` marca los intentos donde ningún lado se movió; evento `.attemptStarted`. |
 | `0.11.0` | 2026-12-11 | **Arreglos de una prueba en teléfono:** las reglas de forma ignoran fotogramas donde el detector duda de sus articulaciones (`RepEngine.clearConfidence`); hombro acepta hasta 35° de codo doblado; `Rep.viewIssue` rechaza repeticiones hechas en la orientación equivocada (`RepEngine.viewIssue`, `wrongViewTolerance`); `SetupCheck` juzga distancia y bordes solo con la extremidad medida. |
 | `0.10.0` | 2026-12-09 | **Prueba de levantarse de la silla 30 s (CDC STEADI):** `ChairStandTest` cuenta levantadas completas con vista lateral (muslo y rodilla); `ChairStandResult`; `ChairStandNorms` y `ReferenceSex` con los cortes del CDC por edad (60–94) y sexo. |

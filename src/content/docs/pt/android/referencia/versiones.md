@@ -3,10 +3,11 @@ title: Versões
 description: Histórico de versões do KinesiaMotion para Android.
 ---
 
-A versão atual é a **0.12.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
+A versão atual é a **0.13.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.13.0` | 2026-12-11 | **Lado a exercitar nos exercícios faciais:** `FaceEngine.countedSide` começa, termina e conta cada repetição pelo movimento desse lado; `null` = qualquer lado (como antes). Igual ao iOS 0.13.0. |
 | `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`, 4 s mover e 3 s relaxar) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca tentativas sem movimento; evento `AttemptStarted`. Igual ao iOS 0.12.0. |
 | `0.11.0` | 2026-12-11 | **Correções de um teste no celular:** regras de forma que ignoram articulações incertas, até 35° de cotovelo no ombro, `Rep.viewIssue` (`TURN_SIDEWAYS`, `FACE_CAMERA`) e `SetupCheck` só com o membro medido. Igual ao iOS 0.11.0. |
 | `0.10.0` | 2026-12-09 | **Teste de levantar da cadeira em 30 s (CDC STEADI):** `ChairStandTest`, `ChairStandResult`, `ChairStandNorms` e `ReferenceSex`. Mesmos limiares do iOS 0.10.0. |
