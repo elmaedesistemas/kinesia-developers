@@ -3,10 +3,11 @@ title: Versiones
 description: Historial de versiones de KinesiaMotion para Android.
 ---
 
-La versión actual es **0.13.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
+La versión actual es **0.14.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| `0.14.0` | 2026-12-11 | **Evaluación de movimiento con puntaje:** `MovementTest` (sentadilla, sentadilla a una pierna y zancada) cuenta repeticiones y mide profundidad, rodilla hacia adentro, caída de la cadera y tronco; `MovementScoring` da partes de 0 a 100, el total, `overall` y `sideGap`. Cortes provisionales. Igual que iOS 0.14.0. |
 | `0.13.0` | 2026-12-11 | **Lado a ejercitar en los ejercicios faciales:** `FaceEngine.countedSide` cuenta, empieza y termina cada repetición con el movimiento de ese lado; `null` = cualquier lado (como antes). Igual que iOS 0.13.0. |
 | `0.12.0` | 2026-12-11 | **Intentos guiados en la prueba facial:** `FaceEngine.guide` (`FaceGuide`, 4 s mover y 3 s relajar) mide cada intento por tiempo, sin umbrales, y guarda el movimiento de cada lado aunque sea 0 o menos. `FaceRep.isStill` marca intentos sin movimiento; evento `AttemptStarted`. Igual que iOS 0.12.0. |
 | `0.11.0` | 2026-12-11 | **Arreglos de una prueba en teléfono:** reglas de forma que ignoran articulaciones dudosas, hasta 35° de codo en hombro, `Rep.viewIssue` (`TURN_SIDEWAYS`, `FACE_CAMERA`) y `SetupCheck` solo con la extremidad medida. Igual que iOS 0.11.0. |

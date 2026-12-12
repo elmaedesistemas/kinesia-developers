@@ -4,10 +4,11 @@ description: Histórico de versões do KinesiaMotion para iOS.
 next: false
 ---
 
-A versão estável atual é a **0.13.0**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
+A versão estável atual é a **0.14.0**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.14.0` | 2026-12-11 | **Avaliação de movimento com pontuação:** `MovementTest` (agachamento e agachamento unipodal de frente, avanço de lado) aprende a postura em pé, conta as repetições e guarda o pior momento de cada uma: profundidade, joelho para dentro, queda do quadril e inclinação do tronco. `MovementScoring` dá partes de 0 a 100, um total ponderado, `overall` e o `sideGap` entre as pernas. Os cortes são provisórios. |
 | `0.13.0` | 2026-12-11 | **Lado a exercitar nos exercícios faciais:** `FaceEngine.countedSide` começa, termina e conta cada repetição pelo movimento desse lado, assim o lado saudável se movendo sozinho não conta. `nil` = qualquer lado (como antes). As tentativas guiadas o ignoram. |
 | `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca as tentativas em que nenhum lado se moveu; evento `.attemptStarted`. |
 | `0.11.0` | 2026-12-11 | **Correções de um teste no celular:** as regras de forma ignoram quadros em que o detector não tem certeza das articulações (`RepEngine.clearConfidence`); o ombro aceita até 35° de cotovelo dobrado; `Rep.viewIssue` rejeita repetições feitas na orientação errada (`RepEngine.viewIssue`, `wrongViewTolerance`); `SetupCheck` julga distância e bordas só com o membro medido. |
