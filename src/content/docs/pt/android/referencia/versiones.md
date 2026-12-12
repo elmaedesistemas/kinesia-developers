@@ -3,10 +3,20 @@ title: Versões
 description: Histórico de versões do KinesiaMotion para Android.
 ---
 
-A versão atual é a **0.3.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
+A versão atual é a **0.12.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`, 4 s mover e 3 s relaxar) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca tentativas sem movimento; evento `AttemptStarted`. Igual ao iOS 0.12.0. |
+| `0.11.0` | 2026-12-11 | **Correções de um teste no celular:** regras de forma que ignoram articulações incertas, até 35° de cotovelo no ombro, `Rep.viewIssue` (`TURN_SIDEWAYS`, `FACE_CAMERA`) e `SetupCheck` só com o membro medido. Igual ao iOS 0.11.0. |
+| `0.10.0` | 2026-12-09 | **Teste de levantar da cadeira em 30 s (CDC STEADI):** `ChairStandTest`, `ChairStandResult`, `ChairStandNorms` e `ReferenceSex`. Mesmos limiares do iOS 0.10.0. |
+| `0.9.0` | 2026-12-07 | `FaceFrame.mesh` (os 478 pontos, para desenhar a máscara) e `FaceFrame.imageSize`; `FaceMesh` no kinesia-motion-camera com as conexões do MediaPipe. |
+| `0.8.0` | 2026-12-06 | **O resto da folha facial de paralisia de Bell:** `browDown`, `upperLipRaise`, `closedSmile`, `lowerLipDown`, `pout` e `lipPress`. Igual ao iOS 0.9.0. |
+| `0.7.0` | 2026-12-06 | `CameraFaceProvider` preenche `FaceFrame.isHandOverFace` com o Hand Landmarker do MediaPipe (modelo `hand_landmarker.task` no AAR; `handModelAssetPath = null` o desliga). |
+| `0.6.0` | 2026-12-06 | Correções com um vídeo de paciente: `lipPucker` contra a linha média, `noseWrinkle` contra a linha dos olhos, repetições com a mão (`FaceRep.assisted`) e `Face.axes(frame)`. Igual ao iOS 0.8.0. |
+| `0.5.0` | 2026-12-05 | **Movimentos faciais** (paralisia de Bell): `FaceFrame`, `FaceProvider`, `FaceLibrary`, `FaceEngine` e `CameraFaceProvider` com o Face Landmarker do MediaPipe. Igual ao iOS 0.7.0. |
+| `0.4.1` | 2026-12-05 | Correção: uma repetição só conta se as articulações foram vistas; caso contrário, `Rep.lostTracking`. Igual ao iOS 0.6.1. |
+| `0.4.0` | 2026-11-12 | **Quatro exercícios novos** (doze no total): `shoulderExtension`, `hipExtensionStanding`, `trunkFlexion` e `trunkLateralFlexion`. Igual ao iOS 0.6.0. |
 | `0.3.0` | 2026-11-06 | **Escolher 2D ou 3D:** `MotionSession(space = …)` e `RepEngine.space` (`IMAGE`, `WORLD` ou automático). |
 | `0.2.0` | 2026-11-06 | **Medição 3D:** `Pose.world` (`Point3`), `MeasureSpace`, `imageValue`/`worldValue`; `BlazePose.pose(worldLandmarks = …)`; `CameraPoseProvider` e `VideoPoseProvider` com `world = true`. Veja [Medição 3D](/pt/android/guias/medicion-3d/). |
 | `0.1.0` | 2026-10-25 | **Primeira versão.** `kinesia-motion`: o motor em Kotlin puro, com 8 exercícios, repetições, sustentações, técnica, posicionamento e medição inicial. `kinesia-motion-camera`: `CameraPoseProvider` (CameraX) e `VideoPoseProvider`, sobre o MediaPipe Pose Landmarker. O módulo de câmera ainda não foi validado em dispositivos. |

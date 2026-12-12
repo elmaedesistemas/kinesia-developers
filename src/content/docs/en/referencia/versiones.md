@@ -9,6 +9,13 @@ The current stable release is **0.12.0**. Repository: [kinesia-motion-ios](https
 | Version | Date | Changes |
 | --- | --- | --- |
 | `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks attempts where neither side moved; `.attemptStarted` event. |
+| `0.11.0` | 2026-12-11 | **Fixes from a phone test:** form rules skip frames where the detector isn't sure of their joints (`RepEngine.clearConfidence`); shoulder takes up to 35° of elbow bend; `Rep.viewIssue` rejects reps done facing the wrong way (`RepEngine.viewIssue`, `wrongViewTolerance`); `SetupCheck` judges distance and edges on the measured limb only. |
+| `0.10.0` | 2026-12-09 | **30-second chair stand test (CDC STEADI):** `ChairStandTest` counts full stands in side view (thigh and knee); `ChairStandResult`; `ChairStandNorms` and `ReferenceSex` with CDC cutoffs by age (60–94) and sex. |
+| `0.9.0` | 2026-12-06 | **The rest of the Bell's palsy home sheet:** `browDown`, `upperLipRaise`, `closedSmile`, `lowerLipDown`, `pout` and `lipPress` movements (provisional thresholds). `FaceLibrary.all` lists the 11 movements in session order. |
+| `0.8.0` | 2026-12-06 | Fixes from a patient video: `lipPucker` reads against the midline (`towardMidline`) and `noseWrinkle` against the eye line (`towardEyeLine`), with higher thresholds. `FaceFrame.isHandOverFace`, `FaceRep.assisted` and `.handOverFaceChanged` for hand-assisted reps. `Face.axes(in:)`. |
+| `0.7.0` | 2026-12-05 | **Facial movements** (Bell's palsy): `FaceFrame`, `FaceProvider`, `FaceLibrary` with the five Sunnybrook movements, and `FaceEngine`, which learns rest, measures each side and reports a `FaceRep` with the symmetry and the weaker side. Skips frames with the head turned. |
+| `0.6.1` | 2026-12-05 | Fix: a rep counts only if its joints were in view (`minimumFramesPerRep`, `maximumGap`, `minimumClearShare`, `clearConfidence`). Otherwise it is rejected with `Rep.lostTracking`. |
+| `0.6.0` | 2026-11-12 | **Four new exercises** (twelve in all): `shoulderExtension`, `hipExtensionStanding`, `trunkFlexion` and `trunkLateralFlexion`. `kinesia-validate` accepts them. |
 | `0.5.4` | 2026-11-07 | Fix: 3D joints take their side from Vision's names, and with 3D the camera captures at 720p so the person isn't lost. |
 | `0.5.3` | 2026-11-06 | Fix: 3D runs on the un-mirrored image (Vision's 3D model fails on the mirrored front camera) and switches itself off if it keeps failing. |
 | `0.5.2` | 2026-11-06 | Fix: Vision's 3D body pose failed on every camera frame; it now gets BGRA frames. |
