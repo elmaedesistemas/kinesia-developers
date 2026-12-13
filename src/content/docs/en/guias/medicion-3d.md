@@ -63,8 +63,8 @@ let in3D = measure.value(in: pose, side: .right, space: .world)   // nil without
 
 ## Compare it with a goniometer
 
-Depth comes from a single camera, so it is estimated. `kinesia-validate` measures each video in 2D and in 3D and writes `resultados.csv` and `resultados-3d.csv`, so you can decide with data which one to use for each exercise:
+Depth comes from a single camera, so it is estimated. With Apple Vision, `kinesia-validate` measures each video in 2D and in 3D and writes `resultados-vision.csv` and `resultados-vision-3d.csv`, so you can decide with data which one to use for each exercise:
 
 ```bash
-swift run kinesia-validate mediciones.csv
+swift run kinesia-validate mediciones.csv --detector vision
 ```

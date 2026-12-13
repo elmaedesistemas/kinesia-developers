@@ -63,8 +63,8 @@ let em3D = medida.value(in: pose, side: .right, space: .world)   // nil sem pont
 
 ## Comparar com o goniômetro
 
-A profundidade vem de uma única câmera, então é estimada. `kinesia-validate` mede cada vídeo em 2D e em 3D e grava `resultados.csv` e `resultados-3d.csv`, para decidir com dados qual usar em cada exercício:
+A profundidade vem de uma única câmera, então é estimada. Com o Apple Vision, `kinesia-validate` mede cada vídeo em 2D e em 3D e grava `resultados-vision.csv` e `resultados-vision-3d.csv`, para decidir com dados qual usar em cada exercício:
 
 ```bash
-swift run kinesia-validate mediciones.csv
+swift run kinesia-validate mediciones.csv --detector vision
 ```

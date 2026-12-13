@@ -51,13 +51,15 @@ video,ejercicio,lado,goniometro,espejo
 codo-der-01.mov,codo,derecho,132,no
 ```
 
-Na pasta `kinesia-motion`, em um Mac:
+Mede com o mesmo detector e modelo dos apps (MediaPipe Pose Landmarker, `pose_landmarker_full.task`). Como o MediaPipe para iOS não roda no macOS, primeiro um script em Python extrai os pontos de cada vídeo, e depois a ferramenta mede. Na pasta `kinesia-motion`, em um Mac:
 
 ```sh
+python3 Validation/mediapipe/extract_poses.py ~/Validacion/mediciones.csv --model pose_landmarker_full.task
 swift run kinesia-validate ~/Validacion/mediciones.csv
 ```
 
-- Lê cada vídeo com `VideoPoseProvider` e pega o ângulo no final da amplitude (a mediana dos 5 quadros mais altos).
+- Converte os pontos como o app (confiança mínima 0,3, lados trocados se o vídeo estiver espelhado), mede em 2D e pega o ângulo que o app salvaria: o máximo do sinal com a suavização da sessão (0,5).
+- `--detector vision` mede em vez disso com `VideoPoseProvider` (Apple Vision), em 2D e 3D, com a mediana dos 5 quadros mais altos, e grava `resultados-vision.csv` e `resultados-vision-3d.csv`. Serve para comparar detectores; não é o que os apps usam.
 - Por exercício e lado mostra o erro médio, o viés (se mede a mais ou a menos), o pior erro e a porcentagem dentro de ±5°. Passa se o erro médio for de 5° ou menos.
 - Deixa `resultados.csv` na mesma pasta, com o detalhe de cada vídeo.
 - `ejercicio` é um de: `codo` (cotovelo), `rodilla` (joelho), `hombro-flexion`, `hombro-abduccion` (ombro), `cadera-flexion`, `cadera-abduccion` (quadril), `tobillo` (tornozelo), `cuello` (pescoço). `lado` é `izquierdo` (esquerdo) ou `derecho` (direito).
