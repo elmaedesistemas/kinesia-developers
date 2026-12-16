@@ -3,7 +3,7 @@ title: Catálogo de exercícios
 description: Os exercícios do ExerciseLibrary, com sua medição, limiares e regras de forma.
 ---
 
-`ExerciseLibrary` traz 12 exercícios prontos para usar.
+`ExerciseLibrary` traz 14 exercícios prontos para usar.
 
 ```swift
 ExerciseLibrary.all                           // todos
@@ -27,6 +27,8 @@ ExerciseLibrary.definitions(for: .shoulder)   // por região
 | Extensão de quadril em pé | `hip.extension.standing` | lado | reps 8 → 15 | 20° |
 | Flexão de tronco | `trunk.flexion` | lado | reps 20 → 45 | 70° |
 | Inclinação lateral do tronco | `trunk.lateralFlexion` | frente | reps 10 → 20 | 30° |
+| Dorsiflexão de tornozelo deitado | `ankle.dorsiflexion.lying` | lado | reps 2 → 6 | 20° |
+| Flexão plantar de tornozelo deitado | `ankle.plantarflexion.lying` | lado | reps 10 → 20 | 45° |
 
 «reps 30 → 90» significa `.reps(low: 30, high: 90)`: veja [Repetições e sustentações](/pt/conceptos/repeticiones/).
 
@@ -109,7 +111,23 @@ Afundo com apoio, de perfil, sustentando no fim da amplitude.
 - **Regras:** `keepTrunkUpright` (0…30°).
 
 :::caution[O calcanhar deve ficar no chão]
-A pose 2D não tem ponto para os dedos do pé, então mede-se a inclinação da tíbia, que acompanha a dorsiflexão só enquanto o calcanhar está apoiado. Seu app deve pedir isso ao paciente.
+No afundo mede-se a inclinação da tíbia, que acompanha a dorsiflexão só enquanto o calcanhar está apoiado. Seu app deve pedir isso ao paciente.
+:::
+
+### Dorsiflexão deitado · `ankleDorsiflexionLying`
+
+De barriga para cima, a ponta do pé em direção à canela. 0° é o pé a 90° da perna, como com goniômetro. Só a perna e o pé precisam aparecer.
+
+- **Mede:** `.closing(from: "ankle", to: "knee", otherFrom: "heel", otherTo: "toe")`, a planta (calcanhar à ponta) contra a perna.
+
+### Flexão plantar deitado · `anklePlantarflexionLying`
+
+As mesmas linhas e o mesmo 0°, no outro sentido: a ponta do pé se afasta.
+
+- **Mede:** `.opening(from: "ankle", to: "knee", otherFrom: "heel", otherTo: "toe")`.
+
+:::note
+Precisa de um detector com calcanhar e ponta do pé. O MediaPipe fornece; o Apple Vision não. Ainda não foi validado contra um goniômetro.
 :::
 
 ## Pescoço

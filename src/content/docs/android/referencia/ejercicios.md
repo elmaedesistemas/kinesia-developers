@@ -3,7 +3,7 @@ title: Catálogo de ejercicios
 description: Los ejercicios que vienen en ExerciseLibrary, con su medición, umbrales y reglas de forma.
 ---
 
-`ExerciseLibrary` trae 12 ejercicios listos para usar.
+`ExerciseLibrary` trae 14 ejercicios listos para usar.
 
 ```kotlin
 ExerciseLibrary.all                                   // todos
@@ -27,6 +27,8 @@ ExerciseLibrary.definitions(BodyRegion.SHOULDER)      // por región
 | Extensión de cadera de pie | `hip.extension.standing` | lado | reps 8 → 15 | 20° |
 | Flexión de tronco | `trunk.flexion` | lado | reps 20 → 45 | 70° |
 | Inclinación lateral de tronco | `trunk.lateralFlexion` | frente | reps 10 → 20 | 30° |
+| Dorsiflexión de tobillo acostado | `ankle.dorsiflexion.lying` | lado | reps 2 → 6 | 20° |
+| Plantiflexión de tobillo acostado | `ankle.plantarflexion.lying` | lado | reps 10 → 20 | 45° |
 
 «reps 30 → 90» significa `Kind.Reps(low = 30.0, high = 90.0)`: ver [Repeticiones y sostenidos](/android/conceptos/repeticiones/).
 
@@ -109,7 +111,23 @@ Zancada con apoyo, de perfil, sosteniendo al final del rango.
 - **Reglas:** `KEEP_TRUNK_UPRIGHT` (0…30°).
 
 :::caution[El talón debe quedar en el suelo]
-La pose 2D no tiene punto para los dedos del pie, así que se mide la inclinación de la tibia, que sigue a la dorsiflexión solo mientras el talón está apoyado. Tu app debe pedírselo al paciente.
+En zancada se mide la inclinación de la tibia, que sigue a la dorsiflexión solo mientras el talón está apoyado. Tu app debe pedírselo al paciente.
+:::
+
+### Dorsiflexión acostado · `ankleDorsiflexionLying`
+
+Boca arriba, la punta del pie hacia la espinilla. 0° es el pie a 90° de la pierna, como con goniómetro. Solo la pierna y el pie tienen que verse.
+
+- **Mide:** `Measure.Closing("ankle", "knee", "heel", "toe")`, la planta (talón a punta) contra la pierna.
+
+### Plantiflexión acostado · `anklePlantarflexionLying`
+
+Las mismas líneas y el mismo 0°, hacia el otro lado: la punta del pie se aleja.
+
+- **Mide:** `Measure.Opening("ankle", "knee", "heel", "toe")`.
+
+:::note
+Necesita un detector con talón y punta del pie. MediaPipe los da; Apple Vision no. Todavía no se ha validado contra un goniómetro.
 :::
 
 ## Cuello

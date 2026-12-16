@@ -3,7 +3,7 @@ title: Exercise catalog
 description: The exercises in ExerciseLibrary, with their measure, thresholds and form rules.
 ---
 
-`ExerciseLibrary` ships 12 ready-to-use exercises.
+`ExerciseLibrary` ships 14 ready-to-use exercises.
 
 ```swift
 ExerciseLibrary.all                           // all of them
@@ -27,6 +27,8 @@ ExerciseLibrary.definitions(for: .shoulder)   // by region
 | Standing hip extension | `hip.extension.standing` | side | reps 8 → 15 | 20° |
 | Trunk flexion | `trunk.flexion` | side | reps 20 → 45 | 70° |
 | Trunk lateral flexion | `trunk.lateralFlexion` | front | reps 10 → 20 | 30° |
+| Ankle dorsiflexion lying down | `ankle.dorsiflexion.lying` | side | reps 2 → 6 | 20° |
+| Ankle plantarflexion lying down | `ankle.plantarflexion.lying` | side | reps 10 → 20 | 45° |
 
 "reps 30 → 90" means `.reps(low: 30, high: 90)`: see [Reps and holds](/en/conceptos/repeticiones/).
 
@@ -109,7 +111,23 @@ Weight-bearing lunge, seen from the side, held at the end of the range.
 - **Rules:** `keepTrunkUpright` (0…30°).
 
 :::caution[The heel must stay on the floor]
-2D pose has no toe point, so the shin's tilt is measured instead, which tracks dorsiflexion only while the heel stays down. Your app must ask the patient for that.
+The lunge measures the shin's tilt, which tracks dorsiflexion only while the heel stays down. Your app must ask the patient for that.
+:::
+
+### Dorsiflexion lying down · `ankleDorsiflexionLying`
+
+On the back, toes toward the shin. 0° is the foot square to the shin, as with a goniometer. Only the shin and foot have to be in view.
+
+- **Measures:** `.closing(from: "ankle", to: "knee", otherFrom: "heel", otherTo: "toe")`, the sole (heel to toe) against the shin.
+
+### Plantarflexion lying down · `anklePlantarflexionLying`
+
+The same lines and the same 0°, the other way: toes away from the shin.
+
+- **Measures:** `.opening(from: "ankle", to: "knee", otherFrom: "heel", otherTo: "toe")`.
+
+:::note
+Needs a detector with heel and toe points. MediaPipe gives them; Apple Vision doesn't. Not validated against a goniometer yet.
 :::
 
 ## Neck

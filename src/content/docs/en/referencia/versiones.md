@@ -4,10 +4,11 @@ description: KinesiaMotion release history for iOS.
 next: false
 ---
 
-The current stable release is **0.14.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
+The current stable release is **0.15.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.15.0` | 2026-12-16 | **Ankle lying down** (fourteen exercises in all): `ankleDorsiflexionLying` and `anklePlantarflexionLying` measure the sole against the shin, 0° when square, as with a goniometer. New heel and toe points in `Joint` and `LandmarkRef`; `Measure.closing` / `Measure.opening` read how far two segments are from a right angle. A `switch` over every `Joint` needs the new cases. Not validated against a goniometer yet. |
 | `0.14.0` | 2026-12-11 | **Scored movement assessment:** `MovementTest` (squat and single-leg squat from the front, lunge from the side) learns the standing posture, counts the reps and keeps each rep's worst moment: depth, knee toward the midline, pelvic drop and trunk lean. `MovementScoring` gives 0–100 parts, a weighted total, `overall` and the `sideGap` between legs. The marks are provisional. |
 | `0.13.0` | 2026-12-11 | **Side to train in the facial exercises:** `FaceEngine.countedSide` starts, ends and counts each rep by that side's movement, so the healthy side moving alone doesn't count. `nil` = either side (as before). Guided attempts ignore it. |
 | `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks attempts where neither side moved; `.attemptStarted` event. |

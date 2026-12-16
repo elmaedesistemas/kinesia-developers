@@ -19,6 +19,8 @@ Something read from a pose, in degrees.
 | `.flexion(a:vertex:b:)` | `180 − angle`: 0 = straight, grows as it bends. |
 | `.fromVertical(from:to:)` | Segment against vertical: 0 down, 90 horizontal, 180 up. |
 | `.tilt(a:b:)` | Line against level: 0 level, 90 vertical. |
+| `.closing(from:to:otherFrom:otherTo:)` | How far two segments close past a right angle: 0 = square, positive = under 90° between them. |
+| `.opening(from:to:otherFrom:otherTo:)` | The other way: positive = over 90° between them. |
 
 ```swift
 func value(in pose: Pose, side: BodySide) -> Double?
@@ -51,7 +53,7 @@ A body point relative to the exercised side, so one exercise works for both side
 | `"opposite.shoulder"` | `.rightShoulder` |
 | `"neck"` | `.neck` (midline: never changes) |
 
-Points: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`.
+Points: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `heel`, `toe`.
 
 ```swift
 LandmarkRef(.shoulder, opposite: true)

@@ -35,6 +35,7 @@ Envie a pose mesmo sem nenhum ponto. Uma pose vazia diz à sessão que o pacient
 | Linha média | `neck`, `root` (centro do quadril) |
 | Braços | `leftShoulder`, `rightShoulder`, `leftElbow`, `rightElbow`, `leftWrist`, `rightWrist` |
 | Pernas | `leftHip`, `rightHip`, `leftKnee`, `rightKnee`, `leftAnkle`, `rightAnkle` |
+| Pés | `leftHeel`, `rightHeel`, `leftToe`, `rightToe` |
 
 Para não escrever `side == .left ? .leftKnee : .rightKnee`, use os atalhos:
 
@@ -45,7 +46,7 @@ BodySide.right.opposite // .left
 ```
 
 :::note
-Não há ponto para os dedos do pé nem da mão. Por isso a dorsiflexão do tornozelo é medida como a inclinação da tíbia; veja o [catálogo](/pt/referencia/ejercicios/#tornozelo).
+O MediaPipe fornece calcanhar e ponta do pé (`heel`, `toe`); o Apple Vision não. Não há pontos para os dedos da mão. No afundo, a dorsiflexão é medida como a inclinação da tíbia; deitado, com a planta contra a perna. Veja o [catálogo](/pt/referencia/ejercicios/#tornozelo).
 :::
 
 ## Ler uma pose

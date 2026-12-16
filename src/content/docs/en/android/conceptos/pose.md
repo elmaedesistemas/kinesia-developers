@@ -35,6 +35,7 @@ Send the pose even when it has no points. An empty pose tells the session the pa
 | Midline | `NECK`, `ROOT` (center of the hips) |
 | Arms | `LEFT_SHOULDER`, `RIGHT_SHOULDER`, `LEFT_ELBOW`, `RIGHT_ELBOW`, `LEFT_WRIST`, `RIGHT_WRIST` |
 | Legs | `LEFT_HIP`, `RIGHT_HIP`, `LEFT_KNEE`, `RIGHT_KNEE`, `LEFT_ANKLE`, `RIGHT_ANKLE` |
+| Feet | `LEFT_HEEL`, `RIGHT_HEEL`, `LEFT_TOE`, `RIGHT_TOE` |
 
 To avoid writing `if (side == BodySide.LEFT) Joint.LEFT_KNEE else Joint.RIGHT_KNEE`, use the shortcuts:
 
@@ -45,7 +46,7 @@ BodySide.RIGHT.opposite     // BodySide.LEFT
 ```
 
 :::note
-There are no points for toes or fingers. That's why ankle dorsiflexion is measured as shin tilt; see the [catalog](/en/android/referencia/ejercicios/#ankle).
+MediaPipe gives heel and toe points (`heel`, `toe`); Apple Vision doesn't. There are no points for fingers. In a lunge, ankle dorsiflexion is measured as shin tilt; lying down, as the sole against the shin. See the [catalog](/en/android/referencia/ejercicios/#ankle).
 :::
 
 ## Reading a pose

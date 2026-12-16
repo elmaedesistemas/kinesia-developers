@@ -20,6 +20,8 @@ Algo que se lê de uma pose, em graus.
 | `Measure.Flexion(a, vertex, b)` | `180 − angle`: 0 = reto, cresce ao dobrar. |
 | `Measure.FromVertical(from, to)` | Segmento em relação à vertical: 0 para baixo, 90 horizontal, 180 para cima. |
 | `Measure.Tilt(a, b)` | Linha em relação à horizontal: 0 nivelada, 90 vertical. |
+| `Measure.Closing(from, to, otherFrom, otherTo)` | Quanto dois segmentos se fecham além do ângulo reto: 0 = a 90°, positivo = menos de 90° entre eles. |
+| `Measure.Opening(from, to, otherFrom, otherTo)` | O mesmo no outro sentido: positivo = mais de 90° entre eles. |
 
 ```kotlin
 fun value(pose: Pose, side: BodySide): Double?
@@ -53,7 +55,7 @@ Um ponto do corpo relativo ao lado exercitado, para que um exercício sirva para
 | `"opposite.shoulder"` | `Joint.RIGHT_SHOULDER` |
 | `"neck"` | `Joint.NECK` (linha média: não muda) |
 
-Pontos: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`.
+Pontos: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `heel`, `toe`.
 
 ```kotlin
 LandmarkRef(LandmarkRef.Landmark.SHOULDER, isOpposite = true)

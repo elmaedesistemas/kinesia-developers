@@ -3,10 +3,11 @@ title: Versões
 description: Histórico de versões do KinesiaMotion para Android.
 ---
 
-A versão atual é a **0.14.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
+A versão atual é a **0.15.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.15.0` | 2026-12-16 | **Tornozelo deitado** (catorze exercícios no total): `ankleDorsiflexionLying` e `anklePlantarflexionLying` medem a planta contra a perna, com 0° = pé a 90° da perna, como com goniômetro. Novos pontos de calcanhar e ponta em `Joint` e `LandmarkRef`; `Measure.Closing` / `Measure.Opening` medem quanto dois segmentos se afastam do ângulo reto. Um `when` sobre todos os `Joint` precisa dos novos casos. Ainda sem validação contra um goniômetro. |
 | `0.14.0` | 2026-12-11 | **Avaliação de movimento com pontuação:** `MovementTest` (agachamento, agachamento unipodal e avanço) conta repetições e mede profundidade, joelho para dentro, queda do quadril e tronco; `MovementScoring` dá partes de 0 a 100, o total, `overall` e `sideGap`. Cortes provisórios. Igual ao iOS 0.14.0. |
 | `0.13.0` | 2026-12-11 | **Lado a exercitar nos exercícios faciais:** `FaceEngine.countedSide` começa, termina e conta cada repetição pelo movimento desse lado; `null` = qualquer lado (como antes). Igual ao iOS 0.13.0. |
 | `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`, 4 s mover e 3 s relaxar) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca tentativas sem movimento; evento `AttemptStarted`. Igual ao iOS 0.12.0. |

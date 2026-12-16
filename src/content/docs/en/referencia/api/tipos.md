@@ -28,9 +28,9 @@ See [The Pose contract](/en/conceptos/pose/).
 public enum Joint: String, CaseIterable, Sendable
 ```
 
-`nose`, `leftEye`, `rightEye`, `leftEar`, `rightEar`, `neck`, `leftShoulder`, `rightShoulder`, `leftElbow`, `rightElbow`, `leftWrist`, `rightWrist`, `root`, `leftHip`, `rightHip`, `leftKnee`, `rightKnee`, `leftAnkle`, `rightAnkle`.
+`nose`, `leftEye`, `rightEye`, `leftEar`, `rightEar`, `neck`, `leftShoulder`, `rightShoulder`, `leftElbow`, `rightElbow`, `leftWrist`, `rightWrist`, `root`, `leftHip`, `rightHip`, `leftKnee`, `rightKnee`, `leftAnkle`, `rightAnkle`, `leftHeel`, `rightHeel`, `leftToe`, `rightToe`.
 
-Shortcuts: `Joint.ear(_:)`, `.shoulder(_:)`, `.elbow(_:)`, `.wrist(_:)`, `.hip(_:)`, `.knee(_:)`, `.ankle(_:)`.
+Shortcuts: `Joint.ear(_:)`, `.shoulder(_:)`, `.elbow(_:)`, `.wrist(_:)`, `.hip(_:)`, `.knee(_:)`, `.ankle(_:)`, `.heel(_:)`, `.toe(_:)`.
 
 ## `BodySide`
 

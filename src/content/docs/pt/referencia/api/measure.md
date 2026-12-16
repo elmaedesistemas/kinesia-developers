@@ -19,6 +19,8 @@ Algo que se lê de uma pose, em graus.
 | `.flexion(a:vertex:b:)` | `180 − angle`: 0 = reto, cresce ao dobrar. |
 | `.fromVertical(from:to:)` | Segmento em relação à vertical: 0 para baixo, 90 horizontal, 180 para cima. |
 | `.tilt(a:b:)` | Linha em relação à horizontal: 0 nivelada, 90 vertical. |
+| `.closing(from:to:otherFrom:otherTo:)` | Quanto dois segmentos se fecham além do ângulo reto: 0 = a 90°, positivo = menos de 90° entre eles. |
+| `.opening(from:to:otherFrom:otherTo:)` | O mesmo no outro sentido: positivo = mais de 90° entre eles. |
 
 ```swift
 func value(in pose: Pose, side: BodySide) -> Double?
@@ -51,7 +53,7 @@ Um ponto do corpo relativo ao lado exercitado, para que um exercício sirva para
 | `"opposite.shoulder"` | `.rightShoulder` |
 | `"neck"` | `.neck` (linha média: não muda) |
 
-Pontos: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`.
+Pontos: `nose`, `neck`, `root`, `eye`, `ear`, `shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `heel`, `toe`.
 
 ```swift
 LandmarkRef(.shoulder, opposite: true)

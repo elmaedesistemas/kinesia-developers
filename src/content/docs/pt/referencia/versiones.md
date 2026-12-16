@@ -4,10 +4,11 @@ description: Histórico de versões do KinesiaMotion para iOS.
 next: false
 ---
 
-A versão estável atual é a **0.14.0**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
+A versão estável atual é a **0.15.0**. Repositório: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fixe uma versão exata no seu `Package.swift` e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.15.0` | 2026-12-16 | **Tornozelo deitado** (catorze exercícios no total): `ankleDorsiflexionLying` e `anklePlantarflexionLying` medem a planta contra a perna, com 0° = pé a 90° da perna, como com goniômetro. Novos pontos de calcanhar e ponta em `Joint` e `LandmarkRef`; `Measure.closing` / `Measure.opening` medem quanto dois segmentos se afastam do ângulo reto. Um `switch` sobre todos os `Joint` precisa dos novos casos. Ainda sem validação contra um goniômetro. |
 | `0.14.0` | 2026-12-11 | **Avaliação de movimento com pontuação:** `MovementTest` (agachamento e agachamento unipodal de frente, avanço de lado) aprende a postura em pé, conta as repetições e guarda o pior momento de cada uma: profundidade, joelho para dentro, queda do quadril e inclinação do tronco. `MovementScoring` dá partes de 0 a 100, um total ponderado, `overall` e o `sideGap` entre as pernas. Os cortes são provisórios. |
 | `0.13.0` | 2026-12-11 | **Lado a exercitar nos exercícios faciais:** `FaceEngine.countedSide` começa, termina e conta cada repetição pelo movimento desse lado, assim o lado saudável se movendo sozinho não conta. `nil` = qualquer lado (como antes). As tentativas guiadas o ignoram. |
 | `0.12.0` | 2026-12-11 | **Tentativas guiadas no teste facial:** `FaceEngine.guide` (`FaceGuide`) mede cada tentativa por tempo, sem limiares, e guarda o movimento de cada lado mesmo quando é 0 ou menos. `FaceRep.isStill` marca as tentativas em que nenhum lado se moveu; evento `.attemptStarted`. |

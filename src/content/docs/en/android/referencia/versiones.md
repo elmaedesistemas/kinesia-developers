@@ -3,10 +3,11 @@ title: Releases
 description: KinesiaMotion for Android release history.
 ---
 
-The current release is **0.14.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
+The current release is **0.15.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.15.0` | 2026-12-16 | **Ankle lying down** (fourteen exercises in all): `ankleDorsiflexionLying` and `anklePlantarflexionLying` measure the sole against the shin, 0° when square, as with a goniometer. New heel and toe points in `Joint` and `LandmarkRef`; `Measure.Closing` / `Measure.Opening` read how far two segments are from a right angle. A `when` over every `Joint` needs the new cases. Not validated against a goniometer yet. |
 | `0.14.0` | 2026-12-11 | **Scored movement assessment:** `MovementTest` (squat, single-leg squat and lunge) counts reps and measures depth, knee toward the midline, pelvic drop and trunk; `MovementScoring` gives 0–100 parts, the total, `overall` and `sideGap`. Provisional marks. Same as iOS 0.14.0. |
 | `0.13.0` | 2026-12-11 | **Side to train in the facial exercises:** `FaceEngine.countedSide` starts, ends and counts each rep by that side's movement; `null` = either side (as before). Same as iOS 0.13.0. |
 | `0.12.0` | 2026-12-11 | **Guided attempts in the facial test:** `FaceEngine.guide` (`FaceGuide`, move 4 s, relax 3 s) measures each attempt by time, without thresholds, and keeps each side's movement even when it is 0 or below. `FaceRep.isStill` marks still attempts; `AttemptStarted` event. Same as iOS 0.12.0. |

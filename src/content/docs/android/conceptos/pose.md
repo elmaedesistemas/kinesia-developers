@@ -35,6 +35,7 @@ Envía la pose aunque no tenga ningún punto. Una pose vacía le dice a la sesi�
 | Línea media | `NECK`, `ROOT` (centro de la cadera) |
 | Brazos | `LEFT_SHOULDER`, `RIGHT_SHOULDER`, `LEFT_ELBOW`, `RIGHT_ELBOW`, `LEFT_WRIST`, `RIGHT_WRIST` |
 | Piernas | `LEFT_HIP`, `RIGHT_HIP`, `LEFT_KNEE`, `RIGHT_KNEE`, `LEFT_ANKLE`, `RIGHT_ANKLE` |
+| Pies | `LEFT_HEEL`, `RIGHT_HEEL`, `LEFT_TOE`, `RIGHT_TOE` |
 
 Para no escribir `if (side == BodySide.LEFT) Joint.LEFT_KNEE else Joint.RIGHT_KNEE`, usa los atajos:
 
@@ -45,7 +46,7 @@ BodySide.RIGHT.opposite     // BodySide.LEFT
 ```
 
 :::note
-No hay punto para los dedos del pie ni de la mano. Por eso la dorsiflexión de tobillo se mide como la inclinación de la tibia; ver el [catálogo](/android/referencia/ejercicios/#tobillo).
+MediaPipe da talón y punta del pie (`heel`, `toe`); Apple Vision no. No hay puntos para los dedos de la mano. En zancada, la dorsiflexión se mide como la inclinación de la tibia; acostado, con la planta contra la pierna. Ver el [catálogo](/android/referencia/ejercicios/#tobillo).
 :::
 
 ## Leer una pose

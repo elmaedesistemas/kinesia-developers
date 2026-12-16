@@ -30,9 +30,9 @@ Ver [El contrato de Pose](/android/conceptos/pose/).
 public enum class Joint
 ```
 
-`NOSE`, `LEFT_EYE`, `RIGHT_EYE`, `LEFT_EAR`, `RIGHT_EAR`, `NECK`, `LEFT_SHOULDER`, `RIGHT_SHOULDER`, `LEFT_ELBOW`, `RIGHT_ELBOW`, `LEFT_WRIST`, `RIGHT_WRIST`, `ROOT`, `LEFT_HIP`, `RIGHT_HIP`, `LEFT_KNEE`, `RIGHT_KNEE`, `LEFT_ANKLE`, `RIGHT_ANKLE`.
+`NOSE`, `LEFT_EYE`, `RIGHT_EYE`, `LEFT_EAR`, `RIGHT_EAR`, `NECK`, `LEFT_SHOULDER`, `RIGHT_SHOULDER`, `LEFT_ELBOW`, `RIGHT_ELBOW`, `LEFT_WRIST`, `RIGHT_WRIST`, `ROOT`, `LEFT_HIP`, `RIGHT_HIP`, `LEFT_KNEE`, `RIGHT_KNEE`, `LEFT_ANKLE`, `RIGHT_ANKLE`, `LEFT_HEEL`, `RIGHT_HEEL`, `LEFT_TOE`, `RIGHT_TOE`.
 
-Atajos: `Joint.eye(side)`, `ear(side)`, `shoulder(side)`, `elbow(side)`, `wrist(side)`, `hip(side)`, `knee(side)`, `ankle(side)`.
+Atajos: `Joint.eye(side)`, `ear(side)`, `shoulder(side)`, `elbow(side)`, `wrist(side)`, `hip(side)`, `knee(side)`, `ankle(side)`, `heel(side)`, `toe(side)`.
 
 ## `BodySide`
 
