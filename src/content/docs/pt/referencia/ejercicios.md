@@ -29,6 +29,8 @@ ExerciseLibrary.definitions(for: .shoulder)   // por região
 | Inclinação lateral do tronco | `trunk.lateralFlexion` | frente | reps 10 → 20 | 30° |
 | Dorsiflexão de tornozelo deitado | `ankle.dorsiflexion.lying` | lado | reps 2 → 6 | 20° |
 | Flexão plantar de tornozelo deitado | `ankle.plantarflexion.lying` | lado | reps 10 → 20 | 45° |
+| Inversão de tornozelo deitado | `ankle.inversion.lying` | frente | reps 5 → 12 | 35° |
+| Eversão de tornozelo deitado | `ankle.eversion.lying` | frente | reps 3 → 8 | 15° |
 
 «reps 30 → 90» significa `.reps(low: 30, high: 90)`: veja [Repetições e sustentações](/pt/conceptos/repeticiones/).
 
@@ -128,6 +130,22 @@ As mesmas linhas e o mesmo 0°, no outro sentido: a ponta do pé se afasta.
 
 :::note
 Precisa de um detector com calcanhar e ponta do pé. O MediaPipe fornece; o Apple Vision não. Ainda não foi validado contra um goniômetro.
+:::
+
+### Inversão deitado · `ankleInversionLying`
+
+De costas com os joelhos estendidos e o telefone aos pés, olhando as plantas. Mede o antepé (dedo mínimo → hálux) contra a linha dos joelhos: sobe quando a planta gira para dentro. 0° = antepé no nível dos joelhos. Um telefone um pouco inclinado não muda a medida.
+
+- **Mede:** `.lift(from: "smallToe", to: "bigToe", level: "knee", levelTo: "opposite.knee")`.
+
+### Eversão deitado · `ankleEversionLying`
+
+A mesma linha e o mesmo 0°, para o outro lado: a planta gira para fora.
+
+- **Mede:** `.lift(from: "bigToe", to: "smallToe", level: "knee", levelTo: "opposite.knee")`.
+
+:::note
+Precisam do hálux e do dedo mínimo, que vêm do RTMPose-s (Halpe, 26 pontos), não do MediaPipe nem do Apple Vision: `needsFootDetector` é `true`. O SDK recorta as pernas e decodifica a saída com `RTMPoseFoot`; o app roda o modelo (Core ML no app Kinesia). Metas provisórias; ainda não validado contra um goniômetro.
 :::
 
 ## Pescoço

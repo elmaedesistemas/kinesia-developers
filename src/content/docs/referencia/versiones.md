@@ -4,10 +4,11 @@ description: Historial de versiones de KinesiaMotion para iOS.
 next: false
 ---
 
-La versión estable actual es **0.15.0**. Repositorio: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fija una versión exacta en tu `Package.swift` y revisa esta página antes de actualizar.
+La versión estable actual es **0.16.0**. Repositorio: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Fija una versión exacta en tu `Package.swift` y revisa esta página antes de actualizar.
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| `0.16.0` | 2026-12-17 | **Inversión y eversión de tobillo, acostado** (dieciséis ejercicios en total): `ankleInversionLying` y `ankleEversionLying` miden el antepié (dedo pequeño → dedo gordo) contra la línea de las rodillas, con el teléfono a los pies; 0° = antepié al nivel de las rodillas. Puntos nuevos de dedo gordo y dedo pequeño en `Joint` y `LandmarkRef`, que da RTMPose-s (Halpe, 26 puntos); `RTMPoseFoot` recorta las piernas y decodifica su salida, la app corre el modelo. `Measure.lift`; `ExerciseDefinition.needsFootDetector`. Un `switch` sobre todos los `Joint` necesita los casos nuevos. Metas provisionales; sin validar aún contra un goniómetro. |
 | `0.15.0` | 2026-12-16 | **Tobillo acostado** (catorce ejercicios en total): `ankleDorsiflexionLying` y `anklePlantarflexionLying` miden la planta contra la pierna, con 0° = pie a 90° de la pierna, como con goniómetro. Puntos nuevos de talón y punta en `Joint` y `LandmarkRef`; `Measure.closing` / `Measure.opening` mide cuánto se alejan dos segmentos del ángulo recto. Un `switch` sobre todos los `Joint` necesita los casos nuevos. Sin validar aún contra un goniómetro. |
 | `0.14.0` | 2026-12-11 | **Evaluación de movimiento con puntaje:** `MovementTest` (sentadilla y sentadilla a una pierna de frente, zancada de lado) aprende la postura de pie, cuenta las repeticiones y guarda el peor momento de cada una: profundidad, rodilla hacia adentro, caída de la cadera e inclinación del tronco. `MovementScoring` da partes de 0 a 100, un total ponderado, `overall` y `sideGap` entre piernas. Los cortes son provisionales. |
 | `0.13.0` | 2026-12-11 | **Lado a ejercitar en los ejercicios faciales:** `FaceEngine.countedSide` cuenta, empieza y termina cada repetición con el movimiento de ese lado, así el lado sano moviéndose solo no cuenta. `nil` = cualquier lado (como antes). Los intentos guiados lo ignoran. |

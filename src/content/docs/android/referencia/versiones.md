@@ -3,10 +3,11 @@ title: Versiones
 description: Historial de versiones de KinesiaMotion para Android.
 ---
 
-La versión actual es **0.15.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
+La versión actual es **0.16.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| `0.16.0` | 2026-12-17 | **Inversión y eversión de tobillo, acostado** (dieciséis ejercicios en total): `ankleInversionLying` y `ankleEversionLying` miden el antepié contra la línea de las rodillas, con el teléfono a los pies. Puntos de dedo gordo y dedo pequeño de RTMPose-s; `CameraPoseProvider(feet = true)` lo corre con ONNX Runtime 1.32.0 (el modelo se descarga al compilar). `Measure.Lift`, `RTMPoseFoot`, `needsFootDetector`. Un `when` sobre todos los `Joint` necesita los casos nuevos. Igual que iOS 0.16.0. |
 | `0.15.0` | 2026-12-16 | **Tobillo acostado** (catorce ejercicios en total): `ankleDorsiflexionLying` y `anklePlantarflexionLying` miden la planta contra la pierna, con 0° = pie a 90° de la pierna, como con goniómetro. Puntos nuevos de talón y punta en `Joint` y `LandmarkRef`; `Measure.Closing` / `Measure.Opening` mide cuánto se alejan dos segmentos del ángulo recto. Un `when` sobre todos los `Joint` necesita los casos nuevos. Sin validar aún contra un goniómetro. |
 | `0.14.0` | 2026-12-11 | **Evaluación de movimiento con puntaje:** `MovementTest` (sentadilla, sentadilla a una pierna y zancada) cuenta repeticiones y mide profundidad, rodilla hacia adentro, caída de la cadera y tronco; `MovementScoring` da partes de 0 a 100, el total, `overall` y `sideGap`. Cortes provisionales. Igual que iOS 0.14.0. |
 | `0.13.0` | 2026-12-11 | **Lado a ejercitar en los ejercicios faciales:** `FaceEngine.countedSide` cuenta, empieza y termina cada repetición con el movimiento de ese lado; `null` = cualquier lado (como antes). Igual que iOS 0.13.0. |

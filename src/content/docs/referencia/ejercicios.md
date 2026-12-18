@@ -29,6 +29,8 @@ ExerciseLibrary.definitions(for: .shoulder)   // por región
 | Inclinación lateral de tronco | `trunk.lateralFlexion` | frente | reps 10 → 20 | 30° |
 | Dorsiflexión de tobillo acostado | `ankle.dorsiflexion.lying` | lado | reps 2 → 6 | 20° |
 | Plantiflexión de tobillo acostado | `ankle.plantarflexion.lying` | lado | reps 10 → 20 | 45° |
+| Inversión de tobillo acostado | `ankle.inversion.lying` | frente | reps 5 → 12 | 35° |
+| Eversión de tobillo acostado | `ankle.eversion.lying` | frente | reps 3 → 8 | 15° |
 
 «reps 30 → 90» significa `.reps(low: 30, high: 90)`: ver [Repeticiones y sostenidos](/conceptos/repeticiones/).
 
@@ -128,6 +130,22 @@ Las mismas líneas y el mismo 0°, hacia el otro lado: la punta del pie se aleja
 
 :::note
 Necesita un detector con talón y punta del pie. MediaPipe los da; Apple Vision no. Todavía no se ha validado contra un goniómetro.
+:::
+
+### Inversión acostado · `ankleInversionLying`
+
+Boca arriba con las rodillas estiradas y el teléfono a los pies, mirando las plantas. Mide el antepié (dedo pequeño → dedo gordo) contra la línea de las rodillas: sube cuando la planta gira hacia adentro. 0° = antepié al nivel de las rodillas. No cambia si el teléfono está algo inclinado.
+
+- **Mide:** `.lift(from: "smallToe", to: "bigToe", level: "knee", levelTo: "opposite.knee")`.
+
+### Eversión acostado · `ankleEversionLying`
+
+La misma línea y el mismo 0°, hacia el otro lado: la planta gira hacia afuera.
+
+- **Mide:** `.lift(from: "bigToe", to: "smallToe", level: "knee", levelTo: "opposite.knee")`.
+
+:::note
+Necesitan el dedo gordo y el dedo pequeño, que da RTMPose-s (Halpe, 26 puntos) y no MediaPipe ni Apple Vision: `needsFootDetector` es `true`. El SDK recorta las piernas y decodifica la salida con `RTMPoseFoot`; la app corre el modelo (Core ML en la app de Kinesia). Metas provisionales; todavía no se ha validado contra un goniómetro.
 :::
 
 ## Cuello

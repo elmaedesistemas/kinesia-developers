@@ -29,6 +29,8 @@ ExerciseLibrary.definitions(BodyRegion.SHOULDER)      // by region
 | Trunk lateral flexion | `trunk.lateralFlexion` | front | reps 10 → 20 | 30° |
 | Ankle dorsiflexion lying down | `ankle.dorsiflexion.lying` | side | reps 2 → 6 | 20° |
 | Ankle plantarflexion lying down | `ankle.plantarflexion.lying` | side | reps 10 → 20 | 45° |
+| Ankle inversion lying down | `ankle.inversion.lying` | front | reps 5 → 12 | 35° |
+| Ankle eversion lying down | `ankle.eversion.lying` | front | reps 3 → 8 | 15° |
 
 "reps 30 → 90" means `Kind.Reps(low = 30.0, high = 90.0)`: see [Reps and holds](/en/android/conceptos/repeticiones/).
 
@@ -128,6 +130,22 @@ The same lines and the same 0°, the other way: toes away from the shin.
 
 :::note
 Needs a detector with heel and toe points. MediaPipe gives them; Apple Vision doesn't. Not validated against a goniometer yet.
+:::
+
+### Inversion lying down · `ankleInversionLying`
+
+On the back with the knees straight and the phone at the feet, looking at the soles. Measures the forefoot (small toe → big toe) against the line of the knees: it rises when the sole turns inward. 0° = forefoot level with the knees. A slightly rolled phone doesn't change it.
+
+- **Measures:** `Measure.Lift("smallToe", "bigToe", "knee", "opposite.knee")`.
+
+### Eversion lying down · `ankleEversionLying`
+
+The same line and the same 0°, the other way: the sole turns outward.
+
+- **Measures:** `Measure.Lift("bigToe", "smallToe", "knee", "opposite.knee")`.
+
+:::note
+They need the big and small toe, which come from RTMPose-s (Halpe, 26 points), not MediaPipe or Apple Vision: `needsFootDetector` is `true`. `CameraPoseProvider(feet = true)` runs it with ONNX Runtime. Provisional targets; not validated against a goniometer yet.
 :::
 
 ## Neck
