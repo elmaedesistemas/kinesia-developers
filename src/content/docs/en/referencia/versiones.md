@@ -4,10 +4,11 @@ description: KinesiaMotion release history for iOS.
 next: false
 ---
 
-The current stable release is **0.16.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
+The current stable release is **0.17.0**. Repository: [kinesia-motion-ios](https://github.com/elmaedesistemas/kinesia-motion-ios). Pin an exact version in your `Package.swift` and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.17.0` | 2026-12-19 | **The best repetition as body points**, to play it back on a 3D avatar: `RepMotion` keeps 18 joints per frame (`RepMotion.joints`) with the time and the measured value, in 3D (`.world`, meters) or in the image (`.image`, image heights with y up) when the phone gave no 3D. `encoded()` writes compact JSON (10–40 KB), the same as Android. `MotionSession.bestMotion` keeps the clean rep with the highest peak; `recordsMotion = false` keeps nothing. No video and no face points. |
 | `0.16.0` | 2026-12-17 | **Ankle inversion and eversion, lying down** (sixteen exercises in all): `ankleInversionLying` and `ankleEversionLying` measure the forefoot (small toe → big toe) against the line of the knees, with the phone at the feet; 0° = forefoot level with the knees. New big and small toe points in `Joint` and `LandmarkRef`, from RTMPose-s (Halpe, 26 points); `RTMPoseFoot` crops the legs and decodes its output, the app runs the model. `Measure.lift`; `ExerciseDefinition.needsFootDetector`. A `switch` over every `Joint` needs the new cases. Provisional targets; not validated against a goniometer yet. |
 | `0.15.0` | 2026-12-16 | **Ankle lying down** (fourteen exercises in all): `ankleDorsiflexionLying` and `anklePlantarflexionLying` measure the sole against the shin, 0° when square, as with a goniometer. New heel and toe points in `Joint` and `LandmarkRef`; `Measure.closing` / `Measure.opening` read how far two segments are from a right angle. A `switch` over every `Joint` needs the new cases. Not validated against a goniometer yet. |
 | `0.14.0` | 2026-12-11 | **Scored movement assessment:** `MovementTest` (squat and single-leg squat from the front, lunge from the side) learns the standing posture, counts the reps and keeps each rep's worst moment: depth, knee toward the midline, pelvic drop and trunk lean. `MovementScoring` gives 0–100 parts, a weighted total, `overall` and the `sideGap` between legs. The marks are provisional. |
