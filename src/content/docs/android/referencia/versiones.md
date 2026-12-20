@@ -3,10 +3,11 @@ title: Versiones
 description: Historial de versiones de KinesiaMotion para Android.
 ---
 
-La versión actual es **0.17.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
+La versión actual es **0.18.0**. Repositorio: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fija una versión exacta en Gradle y revisa esta página antes de actualizar.
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| `0.18.0` | 2026-12-20 | **Timed Up and Go (CDC STEADI)**, con vista lateral: `TimedUpAndGoTest` (`process`, `start`, `stop`, eventos `Ready`, `StoodUp`, `Finished`), `TimedUpAndGoResult` con `atFallRisk` (12 s o más, `TimedUpAndGoNorms.FALL_RISK_CUTOFF`) y `WalkingAid`. Mismas reglas que iOS. |
 | `0.17.0` | 2026-12-19 | **La mejor repetición como puntos del cuerpo**, para verla en un avatar 3D: `RepMotion` (`RepMotion.JOINTS`, `Space.WORLD` o `Space.IMAGE`), `encoded()` y `RepMotion.decode` con el mismo JSON que iOS; `MotionSession.bestMotion` y `recordsMotion`. Sin video ni puntos de la cara. Igual que iOS 0.17.0. |
 | `0.16.0` | 2026-12-17 | **Inversión y eversión de tobillo, acostado** (dieciséis ejercicios en total): `ankleInversionLying` y `ankleEversionLying` miden el antepié contra la línea de las rodillas, con el teléfono a los pies. Puntos de dedo gordo y dedo pequeño de RTMPose-s; `CameraPoseProvider(feet = true)` lo corre con ONNX Runtime 1.32.0 (el modelo se descarga al compilar). `Measure.Lift`, `RTMPoseFoot`, `needsFootDetector`. Un `when` sobre todos los `Joint` necesita los casos nuevos. Igual que iOS 0.16.0. |
 | `0.15.0` | 2026-12-16 | **Tobillo acostado** (catorce ejercicios en total): `ankleDorsiflexionLying` y `anklePlantarflexionLying` miden la planta contra la pierna, con 0° = pie a 90° de la pierna, como con goniómetro. Puntos nuevos de talón y punta en `Joint` y `LandmarkRef`; `Measure.Closing` / `Measure.Opening` mide cuánto se alejan dos segmentos del ángulo recto. Un `when` sobre todos los `Joint` necesita los casos nuevos. Sin validar aún contra un goniómetro. |

@@ -3,10 +3,11 @@ title: Releases
 description: KinesiaMotion for Android release history.
 ---
 
-The current release is **0.17.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
+The current release is **0.18.0**. Repository: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Pin an exact version in Gradle and check this page before updating.
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| `0.18.0` | 2026-12-20 | **Timed Up and Go (CDC STEADI)**, seen from the side: `TimedUpAndGoTest` (`process`, `start`, `stop`, events `Ready`, `StoodUp`, `Finished`), `TimedUpAndGoResult` with `atFallRisk` (12 s or more, `TimedUpAndGoNorms.FALL_RISK_CUTOFF`) and `WalkingAid`. Same rules as iOS. |
 | `0.17.0` | 2026-12-19 | **The best repetition as body points**, to play it back on a 3D avatar: `RepMotion` (`RepMotion.JOINTS`, `Space.WORLD` or `Space.IMAGE`), `encoded()` and `RepMotion.decode` with the same JSON as iOS; `MotionSession.bestMotion` and `recordsMotion`. No video and no face points. Same as iOS 0.17.0. |
 | `0.16.0` | 2026-12-17 | **Ankle inversion and eversion, lying down** (sixteen exercises in all): `ankleInversionLying` and `ankleEversionLying` measure the forefoot against the line of the knees, with the phone at the feet. Big and small toe points from RTMPose-s; `CameraPoseProvider(feet = true)` runs it with ONNX Runtime 1.32.0 (the model downloads at build time). `Measure.Lift`, `RTMPoseFoot`, `needsFootDetector`. A `when` over every `Joint` needs the new cases. Same as iOS 0.16.0. |
 | `0.15.0` | 2026-12-16 | **Ankle lying down** (fourteen exercises in all): `ankleDorsiflexionLying` and `anklePlantarflexionLying` measure the sole against the shin, 0° when square, as with a goniometer. New heel and toe points in `Joint` and `LandmarkRef`; `Measure.Closing` / `Measure.Opening` read how far two segments are from a right angle. A `when` over every `Joint` needs the new cases. Not validated against a goniometer yet. |
