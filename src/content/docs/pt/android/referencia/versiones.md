@@ -3,10 +3,11 @@ title: Versões
 description: Histórico de versões do KinesiaMotion para Android.
 ---
 
-A versão atual é a **0.18.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
+A versão atual é a **0.19.0**. Repositório: [kinesia-motion-android](https://github.com/elmaedesistemas/kinesia-motion-android). Fixe uma versão exata no Gradle e consulte esta página antes de atualizar.
 
 | Versão | Data | Mudanças |
 | --- | --- | --- |
+| `0.19.0` | 2026-12-20 | **Sincinesias e fechamento do olho** no módulo facial: `FaceRep.synkinesis` (`FaceSynkinesis`, `FaceRegion`, `FaceMovement.watches`), `FaceRep.eyeClosure` (`FaceEyeClosure`) e `summary(reps)`. Mesmas regras do iOS. |
 | `0.18.0` | 2026-12-20 | **Timed Up and Go (CDC STEADI)**, com vista lateral: `TimedUpAndGoTest` (`process`, `start`, `stop`, eventos `Ready`, `StoodUp`, `Finished`), `TimedUpAndGoResult` com `atFallRisk` (12 s ou mais, `TimedUpAndGoNorms.FALL_RISK_CUTOFF`) e `WalkingAid`. Mesmas regras do iOS. |
 | `0.17.0` | 2026-12-19 | **A melhor repetição como pontos do corpo**, para vê-la num avatar 3D: `RepMotion` (`RepMotion.JOINTS`, `Space.WORLD` ou `Space.IMAGE`), `encoded()` e `RepMotion.decode` com o mesmo JSON do iOS; `MotionSession.bestMotion` e `recordsMotion`. Sem vídeo nem pontos do rosto. Igual ao iOS 0.17.0. |
 | `0.16.0` | 2026-12-17 | **Inversão e eversão do tornozelo, deitado** (dezesseis exercícios no total): `ankleInversionLying` e `ankleEversionLying` medem o antepé contra a linha dos joelhos, com o telefone aos pés. Pontos de hálux e dedo mínimo do RTMPose-s; `CameraPoseProvider(feet = true)` o roda com ONNX Runtime 1.32.0 (o modelo é baixado na compilação). `Measure.Lift`, `RTMPoseFoot`, `needsFootDetector`. Um `when` sobre todos os `Joint` precisa dos novos casos. Igual ao iOS 0.16.0. |
